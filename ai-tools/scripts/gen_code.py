@@ -8,7 +8,7 @@ import argparse
 from pathlib import Path
 from glob import glob
 from datetime import datetime
-from openai import OpenAI
+from anthropic import Anthropic
  
 AI_TOOLS    = Path(__file__).parent.parent
 REPO_ROOT   = AI_TOOLS.parent
@@ -16,7 +16,7 @@ SKILLS      = (AI_TOOLS / "skills.md").read_text()
 TEMPLATE    = (AI_TOOLS / "prompts/generate_code.md").read_text()
 STAGING_ROOT = REPO_ROOT / ".generated"
  
-client = OpenAI()
+client = Anthropic()
  
 # ── context helpers ────────────────────────────────────────────────────
  
@@ -117,15 +117,16 @@ def generate(spec_path: str, task: str) -> None:
     prompt = build_prompt(task, spec_text, context_block)
     print(f"  → prompt size: {len(prompt):,} chars")
  
-    resp = client.chat.completions.create(
-        model="gpt-4o",
+    resp = client.messages.create(
+        model="claude-opus-4-7",
+        max_tokens=8192,
         temperature=0.2,
-        messages=[{"role": "user", "content": prompt}],
+        messages=[{"role": "user", "content": prompt}]
     )
  
     staging_dir = make_staging_dir(spec_path)
     print(f"\n  → staging: {staging_dir}")
-    written = write_files(resp.choices[0].message.content, staging_dir)
+    written = write_files(resp.content[0].text, staging_dir)
     write_manifest(staging_dir, spec_path, written)
     print(f"\n  ✓ review output, then run:")
     print(f"    python ai-tools/scripts/promote.py --staging {staging_dir}")

@@ -54,12 +54,12 @@
  
 ## LLM integration
  
-- Use OpenAI SDK via LangChain's `ChatOpenAI` wrapper
+- Use Anthropic SDK via LangChain's ChatAnthropic wrapper
 - Abstract the LLM client behind a service — never instantiate directly in routes or nodes
 - Always stream responses for user-facing latency-sensitive paths
 - Implement retry logic with exponential backoff on rate limit errors (429)
 - Log per LLM call: `trace_id`, `model`, `input_tokens`, `output_tokens`, `latency_ms`
-- Never hardcode model names — read from `settings.openai_model`
+- Never hardcode model names — read from `settings.anthropic_model`
 - Graceful degradation when LLM is unavailable — return 503 with structured error
 ---
  
@@ -76,7 +76,7 @@
  
 - Use `pytest` for ALL unit and integration tests
 - Use `pytest-asyncio` for all async test cases — annotate with `@pytest.mark.asyncio`
-- Mock ALL LLM and OpenAI calls in tests — never hit live APIs in CI
+- Mock ALL LLM and Anthropic calls in tests — never hit live APIs in CI
 - Use `unittest.mock.AsyncMock` for async service mocks
 - Use FastAPI `TestClient` for endpoint integration tests
 - Follow AAA pattern strictly — Arrange, Act, Assert — one blank line between each

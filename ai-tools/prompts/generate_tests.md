@@ -51,7 +51,7 @@ conftest.py SHOULD include only if the feature needs it:
 - /trigger-validation route with SampleBody — if ANY acceptance criterion mentions a 422 error
 - Feature-specific mocks — if the feature calls an LLM, agent, or external service
 - LangGraph agent mock — only if the feature invokes a LangGraph agent
-- OpenAI mock — only if the feature makes LLM calls
+- Anthropic mock — only if the feature makes LLM calls
 conftest.py pattern — include only what is needed:
  
 import pytest
@@ -235,7 +235,7 @@ def test_404_returns_http_error(client):
   if uuid.UUID(result) is used for validation, do not wrap it in assert,
   just call it — it raises ValueError automatically if invalid
 - Never use time.sleep() in tests
-- Never hit live APIs — mock all LLM and OpenAI calls with AsyncMock
+- Never hit live APIs — mock all LLM and Anthropic calls with AsyncMock
 - Always use raise_server_exceptions=False on TestClient
 - Assert on specific fields, not entire response dicts
 - One test function per acceptance criterion — never combine
@@ -255,7 +255,7 @@ def test_404_returns_http_error(client):
   because Pydantic v2 coerces float to str silently
 ## Constraints
 - Use pytest and pytest-asyncio only
-- Mock ALL LLM and OpenAI calls — never hit live APIs
+- Mock ALL LLM and Anthropic calls — never hit live APIs
 - Use unittest.mock.AsyncMock for async service mocks
 - Use FastAPI TestClient for endpoint tests
 - Follow AAA pattern — Arrange / Act / Assert with blank lines between

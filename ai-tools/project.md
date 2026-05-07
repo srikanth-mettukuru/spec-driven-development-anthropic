@@ -10,7 +10,7 @@
  
 A simple Agentic AI API built with FastAPI.
 Exposes REST endpoints that internally route requests through a
-LangGraph agent which uses an LLM (OpenAI) for reasoning.
+LangGraph agent which uses an LLM (Anthropic) for reasoning.
 LangChain handles prompt templating, memory, and tool wiring.
 The API is stateless externally — agent state is managed internally
 per request via LangGraph's in-memory state machine.
@@ -25,7 +25,7 @@ per request via LangGraph's in-memory state machine.
 | API          | FastAPI + Pydantic v2               |
 | Agent        | LangGraph (state machine)           |
 | Chains       | LangChain (prompts, memory, tools)  |
-| LLM          | OpenAI (gpt-4o default)             |
+| LLM          | Anthropic (claude-opus-4-7 default) |
 | Config       | pydantic-settings + .env            |
 | Testing      | pytest + pytest-asyncio             |
 | Linting      | ruff                                |
@@ -39,7 +39,7 @@ per request via LangGraph's in-memory state machine.
 ```
 # Setup
 pip install -e ".[dev]"
-cp .env.example .env          # then fill in OPENAI_API_KEY
+cp .env.example .env          # then fill in ANTHROPIC_API_KEY
  
 # Run
 uvicorn src.main:app --reload
@@ -128,7 +128,7 @@ Client
                     └─► src/agents/graph.py        (LangGraph state machine)
                           ├─► src/agents/nodes.py  (planner, executor, responder)
                           └─► src/agents/tools.py  (tool definitions)
-                                └─► OpenAI via src/services/llm_service.py
+                                └─► Anthropic via src/services/llm_service.py
 ```
  
 ---
@@ -136,7 +136,7 @@ Client
 ## Security — non-negotiable
  
 - Never hardcode secrets — always use `src/core/config.py` + environment variables
-- `OPENAI_API_KEY` lives in `.env` only — never in code or logs
+- `ANTHROPIC_API_KEY` lives in `.env` only — never in code or logs
 - Never log raw LLM output or raw user messages — log summaries only
 - Never expose raw upstream error messages to API clients
 - `.env` is gitignored — use `.env.example` as the committed template
@@ -146,9 +146,9 @@ Client
 ## Environment variables (see .env.example)
  
 ```
-OPENAI_API_KEY=        # required
-OPENAI_MODEL=gpt-4o    # optional, default gpt-4o
-MAX_TOKENS=1000         # optional, default 1000
-LOG_LEVEL=INFO          # optional, default INFO
-APP_ENV=development     # development | staging | production
+ANTHROPIC_API_KEY=                 # required
+ANTHROPIC_MODEL=claude-opus-4-7    # optional, default claude-opus-4-7
+MAX_TOKENS=1000                    # optional, default 1000
+LOG_LEVEL=INFO                     # optional, default INFO
+APP_ENV=development                # development | staging | production
 ```

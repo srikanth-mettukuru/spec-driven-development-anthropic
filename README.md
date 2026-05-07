@@ -8,7 +8,7 @@ The idea: write a spec for each feature, run a script, review the generated code
  
 ## What this project is
  
-A **FastAPI + LangGraph** backend that exposes REST endpoints backed by a stateful LangGraph agent. The agent uses OpenAI for reasoning and LangChain for prompt templating. All application code is generated from feature specs — not written manually.
+A **FastAPI + LangGraph** backend that exposes REST endpoints backed by a stateful LangGraph agent. The agent uses Anthropic for reasoning and LangChain for prompt templating. All application code is generated from feature specs — not written manually.
  
 ---
  
@@ -20,7 +20,7 @@ A **FastAPI + LangGraph** backend that exposes REST endpoints backed by a statef
 | API | FastAPI + Pydantic v2 |
 | Agent | LangGraph |
 | Chains / Prompts | LangChain |
-| LLM | OpenAI (gpt-4o) |
+| LLM | Anthropic (claude-opus-4-7) |
 | Config | pydantic-settings + `.env` |
 | Testing | pytest + pytest-asyncio |
 | Linting | ruff |
@@ -97,7 +97,7 @@ cd spec-driven-development
 uv pip install -e ".[dev]"
  
 cp .env.example .env
-# Add your OPENAI_API_KEY to .env
+# Add your ANTHROPIC_API_KEY to .env
 ```
  
 ### 2. Write a spec
@@ -201,7 +201,7 @@ Client
               └─► src/services/agent_service.py   (orchestration)
                     └─► src/agents/graph.py        (LangGraph state machine)
                           ├─► src/agents/nodes.py  (planner, executor, responder)
-                          └─► src/services/llm_service.py  (OpenAI wrapper)
+                          └─► src/services/llm_service.py  (Anthropic wrapper)
 ```
  
 ---
@@ -211,13 +211,13 @@ Client
 See `.env.example` for the full list. Required:
  
 ```
-OPENAI_API_KEY=your-key-here
+ANTHROPIC_API_KEY=your-key-here
 ```
  
 Optional (with defaults):
  
 ```
-OPENAI_MODEL=gpt-4o
+ANTHROPIC_MODEL=claude-opus-4-7
 MAX_TOKENS=1000
 LOG_LEVEL=INFO
 APP_ENV=development
